@@ -45,4 +45,10 @@ using Lux, NeuralOperators, Random, Test
 
     @test size(y) == (16, 16, 1, 3)
     @test all(isfinite, y)
+
+    transolver = Transolver3(
+        1, 1; hidden_channels = 2, num_layers = 1, num_heads = 1, num_slices = 2
+    )
+    ps, st = Lux.setup(rng, transolver)
+    @test size(first(transolver(rand(rng, Float32, 8, 1, 1), ps, st))) == (8, 1, 1)
 end

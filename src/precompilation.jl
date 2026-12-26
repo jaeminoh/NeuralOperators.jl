@@ -42,6 +42,12 @@
         norm_ps, norm_st = Lux.setup(rng, norm)
         first(norm(x, norm_ps, norm_st))
 
+        transolver = Transolver3(
+            1, 1; hidden_channels = 2, num_layers = 1, num_heads = 1, num_slices = 2
+        )
+        transolver_ps, transolver_st = Lux.setup(rng, transolver)
+        first(transolver(x, transolver_ps, transolver_st))
+
         transform_type = FourierTransform{ComplexF32}((2,))
         transformed = transform(transform_type, x)
         inverse(transform_type, transformed, x)

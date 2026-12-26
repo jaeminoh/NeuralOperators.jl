@@ -11,6 +11,8 @@ DeepONet
 FourierNeuralOperator
 AdaptiveFourierNeuralOperator
 NORM
+Transolver3
+physical_states
 ```
 
 ## Building blocks
